@@ -32,6 +32,16 @@ What the UI does not do yet: it reads the buttons drawn on a sheet only in `.xls
 
 Anything the interpreter cannot run (UserForms, Windows API `Declare`, COM objects such as `CreateObject("Outlook.Application")`, file I/O) is listed in a "graveyard" with module and line, and the macro is marked **partly resurrected**. Nothing is silently skipped.
 
+## Who this is for, and how to help
+
+**Who this is for.** Small organizations that depend on Excel workbooks with macros written by someone who has left: schools, clinics, accountants, community groups.
+
+**What it does.** Runs and explains the macros in your browser, with no upload; lists exactly what it cannot run; checks for the VBScript dependencies that Microsoft is switching off by default.
+
+**How to help.** Run it on a workbook you are allowed to share, then open a [graveyard report](https://github.com/phazww/vba-necromancer/issues/new?template=graveyard-report.md) with the list of constructs it could not run. Send no file and no cell data: only construct names (module and line are optional). The reports become an open picture of what old macros need.
+
+**What it is not.** It does not replace Excel, and it does not claim to run everything.
+
 ## Fixtures
 
 `fixtures/src/` holds business-shaped modules: acts by category, a labour statement, numeric edge cases, strings, an unsupported-feature graveyard, Dictionary grouping, VBScript dependencies (`vbscript_deps`, three modules and a library reference), and the 40-row demo workbook in two languages (`demo_invoice` in English, `demo_acts` in Russian with code page 1251; same numbers). Each has expected results in `fixtures/expected/`, written by hand before the interpreter could run them, and cross-checked with an independent Python calculation where arithmetic is involved. All names and numbers are made up.
